@@ -1,1 +1,275 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>KYRPTRR | Browser</title>
+
+<style>
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  background:#090b12;
+  color:#f4f3ff;
+  font-family:Arial,sans-serif;
+}
+
+header {
+  height:65px;
+  display:flex;
+  align-items:center;
+  padding:0 20px;
+  background:#101525;
+  border-bottom:1px solid #293148;
+}
+
+.logo {
+  font-size:22px;
+  font-weight:900;
+  letter-spacing:2px;
+}
+
+.logo span { color:#8877ff; }
+
+main {
+  width:94%;
+  max-width:1200px;
+  margin:30px auto;
+}
+
+h1 {
+  text-align:center;
+  font-size:38px;
+  margin-bottom:8px;
+}
+
+.subtitle {
+  text-align:center;
+  color:#929bb3;
+  margin-bottom:25px;
+}
+
+.search-area,.search-box {
+  background:#141a29;
+  border:1px solid #303851;
+  border-radius:15px;
+  padding:15px;
+  margin-bottom:20px;
+}
+
+.toolbar {
+  display:flex;
+  gap:8px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+}
+
+button {
+  background:#202941;
+  color:white;
+  border:1px solid #35405d;
+  border-radius:9px;
+  padding:11px 15px;
+  cursor:pointer;
+}
+
+button:hover { background:#8877ff; }
+
+#address {
+  flex:1;
+  min-width:180px;
+  background:#0b1020;
+  border:1px solid #35405d;
+  color:white;
+  border-radius:9px;
+  padding:12px;
+}
+
+#open {
+  background:#8877ff;
+  border:none;
+  font-weight:bold;
+}
+
+#cloudmoon { border-color:#36a8ff; }
+#nowgg { border-color:#8877ff; }
+
+.browser {
+  height:70vh;
+  min-height:400px;
+  background:white;
+  border:1px solid #303851;
+  border-radius:13px;
+  overflow:hidden;
+}
+
+iframe {
+  width:100%;
+  height:100%;
+  border:0;
+  background:white;
+}
+
+.note {
+  color:#929bb3;
+  font-size:13px;
+  text-align:center;
+  margin-top:15px;
+  line-height:1.5;
+}
+
+footer {
+  text-align:center;
+  padding:25px;
+  color:#65708a;
+  font-size:12px;
+}
+
+@media(max-width:600px) {
+  h1 { font-size:30px; }
+  .browser { height:65vh; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">K<span>YR</span>PTRR</div>
+</header>
+
+<main>
+
+<h1>KYRPTRR <span style="color:#8877ff">Browser</span></h1>
+<p class="subtitle">Search anything. Browse from one place.</p>
+
+<div class="search-area">
+  <div class="gcse-search"></div>
+</div>
+
+<div class="search-box">
+
+  <div class="toolbar">
+    <button onclick="goBack()">←</button>
+    <button onclick="goForward()">→</button>
+    <button onclick="reloadPage()">↻</button>
+
+    <input
+      id="address"
+      type="text"
+      placeholder="Enter a website address..."
+      onkeydown="if(event.key==='Enter')openSite()"
+    >
+
+    <button id="open" onclick="openSite()">OPEN</button>
+    <button id="cloudmoon" onclick="openCloudMoon()">CLOUDMOON</button>
+    <button id="nowgg" onclick="openNowGG()">NOW.GG</button>
+    <button onclick="showHome()">HOME</button>
+  </div>
+
+  <div class="browser">
+    <iframe
+      id="viewer"
+      title="KYRPTRR browser"
+      src="about:blank"
+      allow="fullscreen; autoplay; gamepad"
+      referrerpolicy="no-referrer"
+    ></iframe>
+  </div>
+
+  <p class="note">
+    Some websites block embedded viewing. If a site refuses to load,
+    it may need to be opened in its own browser tab.
+  </p>
+
+</div>
+</main>
+
+<footer>KYRPTRR © 2026 · YOUR SEARCH SPACE</footer>
+
+<!-- YOUR NEW GOOGLE SEARCH ENGINE -->
+<script async src="https://cse.google.com/cse.js?cx=1373801cfe4314570"></script>
+
+<script>
+const viewer = document.getElementById("viewer");
+const address = document.getElementById("address");
+
+let historyList = [];
+let historyIndex = -1;
+
+function navigate(url) {
+  historyList = historyList.slice(0, historyIndex + 1);
+  historyList.push(url);
+  historyIndex++;
+  loadPage(url);
+}
+
+function openSite() {
+  let url = address.value.trim();
+
+  if (!url) return;
+
+  if (!/^https?:\/\//i.test(url)) {
+    url = "https://" + url;
+  }
+
+  try {
+    const parsed = new URL(url);
+
+    if (!["http:", "https:"].includes(parsed.protocol)) {
+      alert("Please enter a normal website address.");
+      return;
+    }
+
+    navigate(parsed.href);
+  } catch {
+    alert("That website address doesn't look right.");
+  }
+}
+
+function loadPage(url) {
+  address.value = url;
+  viewer.src = url;
+}
+
+function openCloudMoon() {
+  navigate("https://web.cloudmoonapp.com/");
+}
+
+function openNowGG() {
+  navigate("https://now.gg/");
+}
+
+function goBack() {
+  if (historyIndex > 0) {
+    historyIndex--;
+    loadPage(historyList[historyIndex]);
+  }
+}
+
+function goForward() {
+  if (historyIndex < historyList.length - 1) {
+    historyIndex++;
+    loadPage(historyList[historyIndex]);
+  }
+}
+
+function reloadPage() {
+  if (viewer.src !== "about:blank") {
+    viewer.src = viewer.src;
+  }
+}
+
+function showHome() {
+  viewer.src = "about:blank";
+  address.value = "";
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+</script>
+
+</body>
+</html>
+
